@@ -18,7 +18,7 @@ jobs:
           for u in $(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//'); do
             wget -q --page-requisites --adjust-extension --no-parent --no-host-directories "$u" || true
           done
-          for f in robots.txt _redirects _headers manifest.json sw.js assets/favicon.svg; do
+          for f in robots.txt _redirects _headers manifest.json sw.js assets/favicon.svg order/index.html data/products.json data/settings.json samples/business-start-guide-sample.pdf samples/shunno-theke-online-ay-sample.pdf privacy-policy/index.html terms/index.html images/business-start-guide-og.jpg images/canva-premium-og.jpg images/capcut-pro-og.jpg images/chatgpt-plus-og.jpg images/elevenlabs-ai-voice-og.jpg images/shunno-theke-online-ay-og.jpg images/youtube-premium-og.jpg images/zoom-premium-og.jpg images/og/d0b3ada74e3c1c9301b2ced30b0b6872.jpg; do
             wget -q --no-host-directories -x "https://digitalpathshalaa.com/$f" || true
           done
           find . -type f | wc -l; du -sh .
