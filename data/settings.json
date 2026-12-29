@@ -1,0 +1,19 @@
+{
+  "phone": "01312944973",
+  "whatsapp": "01312944973",
+  "payments": {
+    "bkash": {
+      "number": "01312944973",
+      "type": "Send Money"
+    },
+    "nagad": {
+      "number": "01312944973",
+      "type": "Send Money"
+    },
+    "rocket": {
+      "number": "013129449733",
+      "type": "Send Money"
+    }
+  },
+  "orderEmailKey": "59710d30-3ac0-4ef7-8a10-6fb7bd2c4734"
+}
