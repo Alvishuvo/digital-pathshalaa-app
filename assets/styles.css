@@ -301,3 +301,13 @@ img { max-width: 100%; }
 .quick-grid a:hover { border-color: var(--blue); }
 .quick-grid strong { display: block; color: var(--ink); font-size: 1.02rem; }
 .quick-grid span { color: var(--muted); font-size: .92rem; }
+
+/* PWA install banner */
+.pwa-banner{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:60;display:flex;align-items:center;gap:.75rem;padding:.7rem .8rem;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(23,23,49,.18);font-family:var(--font)}
+.pwa-banner img{border-radius:12px;flex:none}
+.pwa-banner div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.pwa-banner strong{font-size:.95rem;color:var(--ink)}
+.pwa-banner span{font-size:.8rem;color:var(--muted)}
+.pwa-banner .button{padding:.55rem .9rem;font-size:.9rem}
+.pwa-close{background:none;border:0;font-size:1.4rem;line-height:1;color:var(--muted);padding:.2rem .4rem;cursor:pointer}
+@media (min-width:720px){.pwa-banner{left:auto;right:1.25rem;max-width:420px}}

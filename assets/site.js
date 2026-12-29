@@ -438,3 +438,31 @@ if (catalog) {
       status.textContent = 'প্রোডাক্টের তথ্য লোড হয়নি। পেজটি আবার খুলুন অথবা WhatsApp-এ যোগাযোগ করুন।';
     });
 }
+
+/* ---- PWA: service worker + install prompt ---- */
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+  var deferred = null;
+  var btn = document.getElementById('pwa-install');
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    if (btn) btn.hidden = false;
+    if (!isStandalone && !sessionStorage.getItem('dp-install-dismissed') && location.pathname !== '/app/') showBanner();
+  });
+  function showBanner() {
+    var b = document.createElement('div');
+    b.className = 'pwa-banner';
+    b.innerHTML = '<img src="/icons/icon-192.png" width="44" height="44" alt=""><div><strong>Digital Pathshalaa অ্যাপ</strong><span>হোম স্ক্রিনে যোগ করুন — এক ট্যাপে স্টোর</span></div><button type="button" class="button" data-pwa="install">Install</button><button type="button" class="pwa-close" aria-label="বন্ধ করুন" data-pwa="close">×</button>';
+    document.body.appendChild(b);
+    b.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-pwa]'); if (!a) return;
+      if (a.dataset.pwa === 'install') doInstall();
+      sessionStorage.setItem('dp-install-dismissed', '1'); b.remove();
+    });
+  }
+  function doInstall() { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; if (btn) btn.hidden = true; }); }
+  if (btn) btn.addEventListener('click', doInstall);
+})();
