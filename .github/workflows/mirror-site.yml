@@ -1,0 +1,31 @@
+# Copies the owner's own static site (digitalpathshalaa.com, hosted on Cloudflare Pages)
+# into the `website` branch so it can be edited and redeployed. Approved by the site owner.
+name: Mirror own website
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download site files
+        run: |
+          mkdir out && cd out
+          wget -q --mirror --page-requisites --adjust-extension --no-parent --no-host-directories \
+               --reject-regex '.*\?.*' https://digitalpathshalaa.com/ || true
+          wget -q -O sitemap.xml https://digitalpathshalaa.com/sitemap.xml || true
+          for u in $(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//'); do
+            wget -q --page-requisites --adjust-extension --no-parent --no-host-directories "$u" || true
+          done
+          for f in robots.txt _redirects _headers manifest.json sw.js assets/favicon.svg; do
+            wget -q --no-host-directories -x "https://digitalpathshalaa.com/$f" || true
+          done
+          find . -type f | wc -l; du -sh .
+      - name: Push to website branch
+        run: |
+          cd out
+          git init -b website
+          git config user.email bot@digitalpathshalaa.com; git config user.name mirror-bot
+          git add -A && git commit -qm "Mirror of live site $(date -u +%F)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" website
