@@ -1,0 +1,16 @@
+{
+  "appId": "com.digitalpathshalaa.app",
+  "appName": "Digital Pathshalaa",
+  "webDir": "www",
+  "server": {
+    "url": "https://digitalpathshalaa.com",
+    "allowNavigation": ["digitalpathshalaa.com", "*.digitalpathshalaa.com", "www.digitalpathshalaa.com"],
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
+  "android": { "allowMixedContent": false, "backgroundColor": "#3430a0" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1500, "launchAutoHide": true, "backgroundColor": "#3430a0", "androidScaleType": "CENTER_CROP", "showSpinner": false, "splashFullScreen": true, "splashImmersive": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#3430a0" }
+  }
+}
