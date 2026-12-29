@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,3 +35,15 @@ jobs:
         with:
           name: DigitalPathshalaa-AAB-PlayStore
           path: android/app/build/outputs/bundle/release/app-release.aab
+      - name: Rename outputs
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk "Digital-Pathshalaa.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "Digital-Pathshalaa-PlayStore.aab"
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Digital Pathshalaa app build ${{ github.run_number }}
+          files: |
+            Digital-Pathshalaa.apk
+            Digital-Pathshalaa-PlayStore.aab
